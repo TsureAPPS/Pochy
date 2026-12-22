@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "category": "desktop-apps",
+  "categoryLabel": "Aplicaciones de escritorio",
+  "categoryDescription": "Aplicaciones nativas, ligeras y multiplataforma para tu escritorio en Linux y Windows.",
+  "categoryOrder": 1,
+  "types": [
+    "desktop",
+    "linux",
+    "windows",
+    "cross-platform"
+  ]
+}

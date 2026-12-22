@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pochy — Personajes y GIFs animados en tu escritorio</title>
+  <meta
+    name="description"
+    content="Mini aplicación ultraligera y multiplataforma (Linux y Windows) para colocar GIFs animados o imágenes flotando sobre tu escritorio con transparencia real y click-through."
+  />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('tsureapps_theme_v1');
+        if (saved === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="layout-editorial">
+  <nav
+    id="ta-org-nav"
+    data-tsureapps-repo="Pochy"
+    aria-label="Navegación de organización TsureAPPS"
+    style="min-height:38px;border-bottom:1px solid rgba(128,128,128,0.18);display:flex;align-items:center;padding:0 24px;font-size:12.5px;"
+  >
+    <a href="https://tsureapps.github.io/.github/" style="color:inherit;text-decoration:none;font-weight:600;">
+      ← TsureAPPS · Catálogo
+    </a>
+  </nav>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__left">
+        <a href="#top" class="brand">
+          <img src="./favicon.svg" alt="" class="brand__icon" width="24" height="24" />
+          <span class="brand__name--mono">Pochy</span>
+        </a>
+        <span class="topbar__divider" aria-hidden="true"></span>
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#instalacion">Instalación</a>
+          <a href="#caracteristicas">Características</a>
+          <a href="#controles">Controles</a>
+          <a href="#compilacion">Compilación</a>
+        </nav>
+      </div>
+
+      <div class="topbar__actions">
+        <a
+          class="nav-ext"
+          href="https://github.com/TsureAPPS/Pochy/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="status-dot"></span>
+          <span data-github-repo="TsureAPPS/Pochy">Última release</span>
+        </a>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="btn btn--quiet btn--sm"
+          aria-label="Cambiar tema de color"
+        >
+          <span id="theme-toggle-label">Tema oscuro</span>
+        </button>
+        <a
+          class="btn btn--subtle btn--sm"
+          href="https://github.com/TsureAPPS/Pochy"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-band">
+      <div class="container hero--split">
+        <div>
+          <p class="hero__eyebrow">TsureAPPS · Aplicación de escritorio</p>
+          <h1 class="hero__title">GIFs animados y personajes flotando sobre tu escritorio.</h1>
+          <p class="hero__subtitle">
+            Mini aplicación nativa en C para <strong>Linux</strong> y <strong>Windows</strong> con
+            transparencia real por píxel, recorte automático, eliminación inteligente de cualquier
+            color de fondo, click-through y múltiples personajes simultáneos en menos de 210 KB.
+          </p>
+          <div class="hero__cta">
+            <a href="#instalacion" class="btn btn--primary btn--lg">Instalar ahora</a>
+            <a
+              href="https://github.com/TsureAPPS/Pochy/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--secondary btn--lg"
+            >
+              Ver releases
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-meta">
+          <div class="hero-meta__item">
+            <span class="hero-meta__label">Plataformas</span>
+            <span class="hero-meta__value">Linux (X11) · Windows</span>
+          </div>
+          <div class="hero-meta__item">
+            <span class="hero-meta__label">Peso del binario</span>
+            <span class="hero-meta__value">~160–210 KB</span>
+          </div>
+          <div class="hero-meta__item">
+            <span class="hero-meta__label">Dependencias</span>
+            <span class="hero-meta__value">Cero en runtime</span>
+          </div>
+          <div class="hero-meta__item">
+            <span class="hero-meta__label">Licencia</span>
+            <span class="hero-meta__value">MIT · Código abierto</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="instalacion" class="section section--surface">
+      <div class="container">
+        <div class="section__head">
+          <h2>Instalación</h2>
+          <p>
+            Instala o actualiza Pochy a nivel de usuario en segundos, sin permisos de administrador.
+          </p>
+        </div>
+
+        <div class="surface-card" data-pivot-group data-autodetect-os="true">
+          <div class="pivot-tabs" role="tablist" aria-label="Métodos de instalación">
+            <button class="pivot-tab active" role="tab" aria-selected="true" data-tab="linux">
+              Linux (x86_64)
+            </button>
+            <button class="pivot-tab" role="tab" aria-selected="false" data-tab="windows">
+              Windows (x86_64)
+            </button>
+            <button class="pivot-tab" role="tab" aria-selected="false" data-tab="manual">
+              Descarga directa
+            </button>
+          </div>
+
+          <div class="tab-panel active" data-panel="linux" role="tabpanel">
+            <div class="install-step">
+              <div class="step-label">
+                <span>Instalar o actualizar con <code>curl</code></span>
+              </div>
+              <div class="code-box">
+                <pre><code id="cmd-linux">curl -fsSL https://tsureapps.github.io/Pochy/install.sh | bash</code></pre>
+                <button type="button" class="copy-btn" data-copy="cmd-linux">Copiar</button>
+              </div>
+            </div>
+
+            <div class="install-step">
+              <div class="step-label">
+                <span>Desinstalar</span>
+              </div>
+              <div class="code-box">
+                <pre><code id="cmd-linux-un">curl -fsSL https://tsureapps.github.io/Pochy/install.sh | bash -s -- --uninstall</code></pre>
+                <button type="button" class="copy-btn" data-copy="cmd-linux-un">Copiar</button>
+              </div>
+            </div>
+
+            <div class="message-bar" style="margin-top: 1rem;">
+              <span class="message-bar__icon" aria-hidden="true">i</span>
+              <div>
+                <strong>Sin <code>sudo</code>:</strong> guarda el binario en
+                <code>~/.local/bin/pochy</code>, crea el acceso directo en tu menú de aplicaciones
+                (<code>pochy.desktop</code>) y conserva tus perfiles en
+                <code>~/.config/pochy/</code>.
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="windows" role="tabpanel">
+            <div class="install-step">
+              <div class="step-label">
+                <span>Instalar o actualizar en PowerShell</span>
+              </div>
+              <div class="code-box">
+                <pre><code id="cmd-win">irm https://tsureapps.github.io/Pochy/install.ps1 | iex</code></pre>
+                <button type="button" class="copy-btn" data-copy="cmd-win">Copiar</button>
+              </div>
+            </div>
+
+            <div class="install-step">
+              <div class="step-label">
+                <span>Alternativa desde CMD / <code>curl.exe</code></span>
+              </div>
+              <div class="code-box">
+                <pre><code id="cmd-win-curl">curl.exe -fsSL https://tsureapps.github.io/Pochy/install.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -</code></pre>
+                <button type="button" class="copy-btn" data-copy="cmd-win-curl">Copiar</button>
+              </div>
+            </div>
+
+            <div class="install-step">
+              <div class="step-label">
+                <span>Desinstalar desde PowerShell</span>
+              </div>
+              <div class="code-box">
+                <pre><code id="cmd-win-un">$env:POCHY_UNINSTALL="1"; irm https://tsureapps.github.io/Pochy/install.ps1 | iex</code></pre>
+                <button type="button" class="copy-btn" data-copy="cmd-win-un">Copiar</button>
+              </div>
+            </div>
+
+            <div class="message-bar" style="margin-top: 1rem;">
+              <span class="message-bar__icon" aria-hidden="true">i</span>
+              <div>
+                <strong>Sin permisos de administrador:</strong> instala en
+                <code>%LOCALAPPDATA%\Pochy\pochy.exe</code>, agrega el comando <code>pochy</code>
+                al <code>PATH</code> de usuario y crea el acceso directo en el Menú Inicio.
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="manual" role="tabpanel">
+            <div class="manual-links">
+              <a
+                class="manual-card"
+                href="https://github.com/TsureAPPS/Pochy/releases/latest/download/pochy-linux-x86_64"
+              >
+                <strong>Linux x86_64 (<code>pochy-linux-x86_64</code>)</strong>
+                <span>Binario ELF nativo sin dependencias (~159 KB)</span>
+              </a>
+              <a
+                class="manual-card"
+                href="https://github.com/TsureAPPS/Pochy/releases/latest/download/pochy-windows-x86_64.exe"
+              >
+                <strong>Windows x86_64 (<code>pochy-windows-x86_64.exe</code>)</strong>
+                <span>Ejecutable Win32 GUI portable (~208 KB)</span>
+              </a>
+            </div>
+
+            <div class="install-step" style="margin-top: 1.15rem;">
+              <div class="step-label">
+                <span>Lanzar con un GIF o imagen directa por línea de comandos</span>
+              </div>
+              <div class="code-box">
+                <pre><code id="cmd-run">pochy /ruta/al/personaje.gif</code></pre>
+                <button type="button" class="copy-btn" data-copy="cmd-run">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="caracteristicas" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>Características</h2>
+          <p>
+            Diseñada en C nativo sobre X11 y Win32 para consumir el mínimo de CPU y memoria mientras
+            mantienes tus personajes siempre visibles.
+          </p>
+        </div>
+
+        <div class="modes-grid">
+          <article class="mode-card">
+            <span class="badge badge--info">Transparencia real</span>
+            <h3>Ventana sin bordes y click-through</h3>
+            <p>
+              Renderizado per-pixel alpha siempre encima de tus ventanas. Las áreas transparentes
+              alrededor del personaje dejan pasar tus clicks sin interrumpir tu trabajo.
+            </p>
+          </article>
+
+          <article class="mode-card">
+            <span class="badge badge--success">Croma inteligente</span>
+            <h3>Eliminación automática de fondo</h3>
+            <p>
+              Detecta el color dominante en los bordes (blanco, negro, verde croma o pastel),
+              recorta el margen sobrante y suaviza halos automáticamente.
+            </p>
+          </article>
+        </div>
+
+        <div class="subsection-bar">
+          <h3 class="subsection-title">Detalles de funcionamiento</h3>
+          <button
+            class="btn btn--subtle btn--xs"
+            id="toggle-all-docs"
+            data-target="doc-accordion"
+            type="button"
+          >
+            Expandir todo
+          </button>
+        </div>
+
+        <div class="doc-accordion" id="doc-accordion">
+          <details class="doc-card" open>
+            <summary class="doc-summary">
+              <div class="doc-summary__main">
+                <span class="doc-cmd">Click derecho · C · W · +/-</span>
+                <h4>Selector inteligente de color de fondo</h4>
+                <p>
+                  Elimina fondos sólidos de cualquier color con suavizado de bordes y
+                  descontaminación de halo.
+                </p>
+              </div>
+              <span class="doc-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="doc-body">
+              <p>
+                Al elegir una imagen o GIF, Pochy preselecciona el color detectado en los bordes y
+                abre el selector. Si pulsas <strong>Cancelar</strong>, conserva el canal alfa
+                original intacto. Con <code>W</code> alternas entre los modos
+                <em>Inteligente bordes → Global → Desactivado</em>, y con <code>+</code> /
+                <code>-</code> ajustas la tolerancia.
+              </p>
+            </div>
+          </details>
+
+          <details class="doc-card">
+            <summary class="doc-summary">
+              <div class="doc-summary__main">
+                <span class="doc-cmd">Tecla O</span>
+                <h4>Múltiples personajes y perfiles independientes</h4>
+                <p>
+                  Mantén varios personajes abiertos al mismo tiempo, cada uno con su posición,
+                  tamaño y configuración guardada.
+                </p>
+              </div>
+              <span class="doc-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="doc-body">
+              <p>
+                Pulsa <code>O</code> con el cursor sobre cualquier personaje para abrir el gestor de
+                perfiles: añade nuevos personajes, abre varios simultáneamente, ciérralos o
+                elimínalos sin perder el resto.
+              </p>
+            </div>
+          </details>
+
+          <details class="doc-card">
+            <summary class="doc-summary">
+              <div class="doc-summary__main">
+                <span class="doc-cmd">Tecla Ctrl</span>
+                <h4>Modo ajuste opaco y redimensionado sin lag</h4>
+                <p>
+                  Redimensiona desde cualquier borde o esquina con fluidez incluso en GIFs largos.
+                </p>
+              </div>
+              <span class="doc-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="doc-body">
+              <p>
+                Toca <code>Ctrl</code> con el ratón encima del personaje para pausar la animación,
+                mostrar un fondo temporal con 4 esquinas agarrables y escalar al instante. Vuelve a
+                tocar <code>Ctrl</code> para reactivar la transparencia y reanudar el GIF.
+              </p>
+            </div>
+          </details>
+
+          <details class="doc-card">
+            <summary class="doc-summary">
+              <div class="doc-summary__main">
+                <span class="doc-cmd">Drag &amp; Drop · CLI</span>
+                <h4>Ícono integrado y apertura directa</h4>
+                <p>
+                  Nunca pierdes la ventana aunque aún no hayas elegido un GIF.
+                </p>
+              </div>
+              <span class="doc-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="doc-body">
+              <p>
+                Si inicias Pochy sin imagen previa, muestra un ícono de importación integrado.
+                También puedes arrastrar un archivo directamente sobre el personaje en Windows o
+                pasarlo como argumento al ejecutar <code>pochy archivo.gif</code>.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="controles" class="section section--surface">
+      <div class="container">
+        <div class="section__head">
+          <h2>Controles y referencia</h2>
+          <p>Atajos de ratón y teclado disponibles con el cursor sobre el personaje.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="fluent-table">
+            <thead>
+              <tr>
+                <th>Acción</th>
+                <th>Control</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mover personaje</td>
+                <td><strong>Click izquierdo + arrastrar</strong></td>
+              </tr>
+              <tr>
+                <td>Modo ajuste de tamaño (pausa GIF + bordes y esquinas)</td>
+                <td>Tocar <code>Ctrl</code> con el mouse encima (vuelve a tocar <code>Ctrl</code> para reanudar)</td>
+              </tr>
+              <tr>
+                <td>Gestor de múltiples personajes</td>
+                <td>Tecla <code>O</code></td>
+              </tr>
+              <tr>
+                <td>Cambiar tamaño rápido</td>
+                <td><strong>Rueda del ratón</strong> (arriba / abajo)</td>
+              </tr>
+              <tr>
+                <td>Elegir o cambiar GIF / imagen</td>
+                <td><strong>Click derecho</strong> (explorador + selector de color de fondo)</td>
+              </tr>
+              <tr>
+                <td>Reabrir selector de color de fondo</td>
+                <td>Tecla <code>C</code></td>
+              </tr>
+              <tr>
+                <td>Restablecer tamaño (200 px)</td>
+                <td>Tecla <code>R</code></td>
+              </tr>
+              <tr>
+                <td>Cambiar modo de quitar fondo</td>
+                <td>Tecla <code>W</code> (<em>Inteligente bordes → Global → Desactivado</em>)</td>
+              </tr>
+              <tr>
+                <td>Ajustar tolerancia del color de fondo</td>
+                <td>Teclas <code>+</code> / <code>-</code></td>
+              </tr>
+              <tr>
+                <td>Cerrar Pochy</td>
+                <td>Tecla <code>X</code>, <strong>Click medio</strong>, <code>Esc</code>, <code>Q</code> o <code>Alt+F4</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="specs-grid">
+          <div>
+            <h3 class="subsection-title">Ubicación de perfiles</h3>
+            <div class="table-wrap">
+              <table class="fluent-table">
+                <thead>
+                  <tr>
+                    <th>Sistema</th>
+                    <th>Ruta de configuración</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Linux</strong></td>
+                    <td><code>~/.config/pochy/pets/pet_&lt;id&gt;.conf</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Windows</strong></td>
+                    <td><code>%APPDATA%\Pochy\pets\pet_&lt;id&gt;.conf</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="subsection-title">Formatos soportados</h3>
+            <div class="table-wrap">
+              <table class="fluent-table">
+                <thead>
+                  <tr>
+                    <th>Formato</th>
+                    <th>Soporte</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>GIF</code></td>
+                    <td>Animados con timings originales</td>
+                  </tr>
+                  <tr>
+                    <td><code>PNG</code> · <code>JPG</code> · <code>BMP</code></td>
+                    <td>Imágenes estáticas y alfa nativo</td>
+                  </tr>
+                  <tr>
+                    <td><code>TGA</code> · <code>PSD</code></td>
+                    <td>Soporte directo vía <code>stb_image</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compilacion" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>Compilar desde código fuente</h2>
+          <p>Compilación en un solo paso usando <code>gcc</code> (Linux) y <code>zig cc</code> (Windows).</p>
+        </div>
+
+        <div class="code-box">
+          <pre><code id="cmd-build">git clone https://github.com/TsureAPPS/Pochy.git
+cd Pochy
+
+# Solo Linux (requiere gcc)
+make linux
+
+# Solo Windows desde Linux (requiere zig en PATH)
+make windows
+
+# Ambos binarios
+make all</code></pre>
+          <button type="button" class="copy-btn" data-copy="cmd-build">Copiar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p><strong>Pochy</strong> · TsureAPPS · Licencia MIT</p>
+      <div class="footer__links">
+        <a href="https://tsureapps.github.io/.github/">Catálogo TsureAPPS</a>
+        <a href="#instalacion">Instalación</a>
+        <a href="#controles">Controles</a>
+        <a href="https://github.com/TsureAPPS/Pochy/releases" target="_blank" rel="noopener noreferrer">
+          Releases
+        </a>
+        <a href="https://github.com/TsureAPPS/Pochy" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://tsureapps.github.io/.github/org-nav.js" defer></script>
+  <script src="./ui.js"></script>
+</body>
+</html>

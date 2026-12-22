@@ -1,0 +1,6 @@
+dist/
+*.o
+*.obj
+*.tmp
+.DS_Store
+Thumbs.db
